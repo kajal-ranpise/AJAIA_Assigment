@@ -1,0 +1,18 @@
+# Render Blueprint: one free web service serving API + built React app.
+services:
+  - type: web
+    name: docs-app
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false          # paste your MongoDB Atlas (free M0) connection string
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SEED_USERS
+        value: "true"        # creates alice/bob/carol demo users on first start
